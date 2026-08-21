@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Every value below was sampled directly out of the Figma page exports. */
+@theme {
+  /* surfaces */
+  --color-ink: #0e0e0e;          /* page background */
+  --color-surface: #131313;      /* panels, footer, CTA band */
+  --color-surface-2: #1c1c1c;    /* cards nested inside a panel */
+  --color-rule: #171717;         /* Section 179 rule cards */
+
+  /* hairlines */
+  --color-line: #262626;         /* panel / card border */
+  --color-line-rule: #292929;    /* Section 179 card border */
+  --color-line-stat: #212121;    /* hero stat card border */
+  --color-line-faq: #1e1e1e;     /* FAQ row divider */
+  --color-line-footer: #242424;  /* footer divider */
+
+  /* brand */
+  --color-brand: #f01b14;
+  --color-brand-deep: #8a100c;
+  --color-mint: #14f089;
+  --color-azure: #147bf0;
+
+  /* text */
+  --color-body: #aaaaaa;         /* copy inside the home feature panels */
+  --color-body-dim: #848484;     /* copy inside Forever Framework / Devs cards */
+  --color-body-faq: #a8a8a8;     /* FAQ answers */
+  --color-body-rule: #acacac;    /* Section 179 rule card copy */
+  --color-foot: #7a7b7d;         /* footer paragraph + copyright */
+  --color-foot-link: #eaecf0;    /* footer links */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-lato);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-brand);
+    color: #fff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* The mint -> azure sweep used by the nav/footer pill and every accent word. */
+@utility brand-gradient {
+  background-image: linear-gradient(90deg, var(--color-mint) 0%, var(--color-azure) 100%);
+}
+
+@utility gradient-text {
+  background-image: linear-gradient(90deg, var(--color-mint) 0%, var(--color-azure) 100%);
+  background-clip: text;
+  color: transparent;
 }
