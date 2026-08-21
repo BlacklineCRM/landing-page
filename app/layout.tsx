@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Lato } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 // The Figma file sets everything in Lato. Google Fonts ships 400/700/900, which
@@ -20,7 +21,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={lato.variable}>
-      <body className="bg-ink text-white">{children}</body>
+      {/* React hoists this into <head>; the widget stylesheet is needed before
+          the popup can render. */}
+      <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
+      <body className="bg-ink text-white">
+        {children}
+        <Script
+          src="https://assets.calendly.com/assets/external/widget.js"
+          strategy="afterInteractive"
+        />
+      </body>
     </html>
   );
 }

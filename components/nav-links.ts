@@ -9,9 +9,8 @@ export const NAV_LINKS = [
 
 export const COMPANY = "AXIS AI Customer Acquisitions";
 
-/** Booking destination for the primary call to action. Swap this single value
- *  for the real Calendly URL (e.g. https://calendly.com/your-team/intro). */
-export const BOOKING_HREF = "#";
+/** Calendly event opened by the primary call to action. */
+export const CALENDLY_URL = "https://calendly.com/blackline-acquisitions";
 
 /** Outbound link behind the Section 179 hero button. */
 export const SECTION_179_URL = "https://www.section179.org/";

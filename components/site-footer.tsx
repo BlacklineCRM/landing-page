@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { AxisMark } from "./brand";
-import { BOOKING_HREF, COMPANY, NAV_LINKS } from "./nav-links";
-import { BookAppointmentButton, FacebookIcon, InstagramIcon, LinkedInIcon } from "./ui";
+import { COMPANY, NAV_LINKS } from "./nav-links";
+import { BookAppointmentButton } from "./book-appointment";
+import { FacebookIcon, InstagramIcon, LinkedInIcon } from "./ui";
 
 const SOCIALS = [
   { label: "Facebook", Icon: FacebookIcon },
@@ -19,7 +20,7 @@ export function SiteFooter() {
             <AxisMark width={40} height={36} className="h-9 w-10" />
             <span className="text-[30px] leading-none font-bold text-white">{COMPANY}</span>
           </Link>
-          <BookAppointmentButton href={BOOKING_HREF} />
+          <BookAppointmentButton />
         </div>
 
         <p className="mt-[30px] max-w-[533px] text-base leading-6 text-foot">

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { AxisMark } from "./brand";
-import { BOOKING_HREF, COMPANY, NAV_LINKS } from "./nav-links";
+import { COMPANY, NAV_LINKS } from "./nav-links";
 import { Frame } from "./shell";
-import { BookAppointmentButton } from "./ui";
+import { BookAppointmentButton } from "./book-appointment";
 
 /** Figma nav: mark at x=80, links from x=153, gradient pill flush to x=1360.
  *  The whole row is 49px tall and starts 40px down the page. */
@@ -26,7 +26,7 @@ export function SiteNav() {
             ))}
           </nav>
         </div>
-        <BookAppointmentButton href={BOOKING_HREF} className="hidden sm:inline-flex" />
+        <BookAppointmentButton className="hidden sm:inline-flex" />
       </Frame>
     </header>
   );

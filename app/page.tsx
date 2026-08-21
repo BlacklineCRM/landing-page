@@ -2,11 +2,11 @@ import Image from "next/image";
 import { LogoBadge } from "@/components/brand";
 import { CtaBand } from "@/components/cta-band";
 import { Faq } from "@/components/faq";
-import { BOOKING_HREF, COMPANY } from "@/components/nav-links";
+import { BookAppointmentButton } from "@/components/book-appointment";
+import { COMPANY } from "@/components/nav-links";
 import { Rail } from "@/components/rail";
 import { Frame, Panel, PanelFrame, Shell } from "@/components/shell";
 import {
-  BookAppointmentButton,
   ClockIcon,
   CodeIcon,
   HaloIcon,
@@ -20,7 +20,6 @@ const STATS = [
   { value: "48 Hours", label: "Ready in", tint: "#14F089", Icon: ClockIcon },
   { value: "100%", label: "Code Ownership", tint: "#147BF0", Icon: CodeIcon },
 ];
-
 
 const DATA_CARDS = [
   {
@@ -73,7 +72,7 @@ export default function Home() {
               before!
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <BookAppointmentButton href={BOOKING_HREF} size="lg" />
+              <BookAppointmentButton size="lg" />
               <RedButton href="/forever-framework">Learn More</RedButton>
             </div>
           </div>
